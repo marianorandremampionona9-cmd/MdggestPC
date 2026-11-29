@@ -47,6 +47,7 @@ import mg.madagestion.ui.accounting.AccountingScreen
 import mg.madagestion.ui.accounting.EntryDetailScreen
 import mg.madagestion.ui.accounting.EntryEditScreen
 import mg.madagestion.ui.accounting.OpeningBalanceScreen
+import mg.madagestion.ui.control.ControlsScreen
 import mg.madagestion.ui.dashboard.DashboardScreen
 import mg.madagestion.ui.navigation.Screen
 import mg.madagestion.ui.invoice.InvoiceDetailScreen
@@ -61,6 +62,7 @@ import mg.madagestion.ui.payment.PaymentNewScreen
 import mg.madagestion.ui.payment.PaymentsScreen
 import mg.madagestion.ui.stock.ProductEditScreen
 import mg.madagestion.ui.stock.StocksScreen
+import mg.madagestion.ui.report.ReportsScreen
 import mg.madagestion.ui.settings.SettingsScreen
 import mg.madagestion.ui.theme.Canvas
 import mg.madagestion.ui.theme.Navy
@@ -137,7 +139,6 @@ fun MadaGestionApp(vm: AppViewModel) {
     }
 }
 
-/** Étape du portage à laquelle chaque module devient disponible (voir ComingSoonScreen). */
 @Composable
 private fun ScreenHost(vm: AppViewModel, screen: Screen) {
     when (screen) {
@@ -162,8 +163,7 @@ private fun ScreenHost(vm: AppViewModel, screen: Screen) {
         is Screen.EcritureEdit -> EntryEditScreen(vm, screen.id)
         is Screen.EcritureDetail -> EntryDetailScreen(vm, screen.id)
 
-        // Étape 4 : rapports, contrôles
-        Screen.Rapports -> ComingSoonScreen(vm, "Rapports", 4)
-        Screen.Controles -> ComingSoonScreen(vm, "Contrôles", 4)
+        Screen.Rapports -> ReportsScreen(vm)
+        Screen.Controles -> ControlsScreen(vm)
     }
 }
