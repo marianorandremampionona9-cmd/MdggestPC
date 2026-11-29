@@ -10,7 +10,7 @@ plugins {
 
 // Version du logiciel de bureau. Windows exige un premier chiffre >= 1 pour un installateur.
 // Garder la même valeur dans AppInfo.kt.
-val appVersion = "1.8.0"
+val appVersion = "1.8.1"
 
 group = "mg.madagestion"
 version = appVersion
@@ -54,7 +54,8 @@ compose.desktop {
             packageVersion = appVersion
             description = "MadaGestion : gestion et comptabilité pour PME malgaches"
             vendor = "MadaGestion"
-            modules("java.sql", "jdk.unsupported")
+            // Tous les modules Java : évite qu'un module manquant dans le logiciel empaqueté empêche l'ouverture de la base.
+            includeAllModules = true
 
             windows {
                 iconFile.set(project.file("icons/app.ico"))

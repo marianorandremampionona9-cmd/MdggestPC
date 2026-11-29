@@ -44,6 +44,8 @@ import mg.madagestion.ui.format.FileDialogs
 private val digitKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six, Key.Seven, Key.Eight, Key.Nine)
 
 fun main() {
+    mg.madagestion.data.StartupLog.installHandler()
+    mg.madagestion.data.StartupLog.write("Démarrage ${AppInfo.VERSION}")
     // Pas encore de base = premier lancement : on propose de reprendre une sauvegarde avant de créer quoi que ce soit.
     val firstRun = !AppDatabase.defaultFile().exists()
 
@@ -56,8 +58,8 @@ fun main() {
         fun start() {
             welcome = false
             runCatching { AppViewModel(AppDatabase.open()) }
-                .onSuccess { vm = it }
-                .onFailure { startError = it }
+                .onSuccess { vm = it; mg.madagestion.data.StartupLog.write("Base ouverte") }
+                .onFailure { startError = it; mg.madagestion.data.StartupLog.write("Ouverture de la base impossible", it) }
         }
 
         LaunchedEffect(Unit) { if (!firstRun) start() }

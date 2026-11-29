@@ -110,7 +110,11 @@ class AppViewModel(val db: AppDatabase) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                mg.madagestion.data.StartupLog.write("Initialisation impossible", e)
                 messages.emit("Initialisation impossible : ${e.message}")
+            } catch (e: Error) {
+                mg.madagestion.data.StartupLog.write("Initialisation impossible (erreur grave)", e)
+                messages.emit("Initialisation impossible : ${e.javaClass.simpleName} ${e.message ?: ""}")
             }
         }
     }
