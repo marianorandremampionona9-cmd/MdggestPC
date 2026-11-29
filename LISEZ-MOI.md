@@ -1,4 +1,4 @@
-# MadaGestion pour Windows — version 1.4.0 (portage terminé + restauration)
+# MadaGestion pour Windows — version 1.6.0 (étape B : tableau de bord)
 
 Version bureau (Windows) de MadaGestion, portée **étape par étape** depuis l'application Android.
 Le code métier (comptabilité, factures, stock, rapports) et la base de données (Room/SQLite) sont les **mêmes** que sur Android.
@@ -23,10 +23,10 @@ Le code métier (comptabilité, factures, stock, rapports) et la base de donnée
    - le dossier `desktop`.
    Votre application Android n'est pas modifiée.
 2. Onglet **Actions** > « Installateur Windows MadaGestion » : la compilation démarre toute seule (ou bouton *Run workflow*). Comptez 10 à 15 minutes la première fois.
-3. Quand c'est vert, ouvrez l'exécution et téléchargez l'artefact **MadaGestion-Windows-1.4.0**. Il contient :
-   - `MadaGestion-Installateur-1.4.0.exe` : l'installateur (à utiliser en priorité) ;
-   - `MadaGestion-Installateur-1.4.0.msi` : même chose, format MSI (déploiement en entreprise) ;
-   - `MadaGestion-Portable-1.4.0.zip` : version sans installation, à décompresser puis lancer `MadaGestion.exe`.
+3. Quand c'est vert, ouvrez l'exécution et téléchargez l'artefact **MadaGestion-Windows-1.6.0**. Il contient :
+   - `MadaGestion-Installateur-1.6.0.exe` : l'installateur (à utiliser en priorité) ;
+   - `MadaGestion-Installateur-1.6.0.msi` : même chose, format MSI (déploiement en entreprise) ;
+   - `MadaGestion-Portable-1.6.0.zip` : version sans installation, à décompresser puis lancer `MadaGestion.exe`.
 4. Lancez l'installateur. Il est installé pour votre session (pas de droits administrateur), avec raccourci dans le menu Démarrer. Windows peut afficher « éditeur inconnu » : c'est normal tant que l'installateur n'est pas signé avec un certificat payant.
 
 ## Où sont vos données
@@ -37,6 +37,25 @@ Réglages > « Sauvegarder la base de données » en fait une copie où vous vou
 ## Si la compilation échoue
 
 Ouvrez l'étape en rouge dans Actions et copiez-moi les dernières lignes du journal : je corrige.
+
+## Affichage et raccourcis (étape A)
+
+- Menu latéral complet : Accueil, Ventes, Achats, Règlements, Stocks, Tiers, Comptabilité, Rapports, Contrôles, Paramètres. Bouton en haut pour le replier en icônes.
+- Fenêtre ouverte en plein écran ; le contenu utilise toute la largeur (les formulaires restent limités en largeur pour rester lisibles).
+- Taille de l'interface : automatique selon l'écran, réglable avec **Ctrl et +**, **Ctrl et −**, **Ctrl et 0** (retour à l'automatique) ou dans Paramètres > Affichage. Ce réglage est mémorisé à part de la base de données.
+- Raccourcis : **Ctrl+1 à Ctrl+9** ouvrent les volets du menu, **Ctrl+,** les paramètres, **Alt+←** revient en arrière.
+- Barres de défilement visibles dans les listes et formulaires.
+
+Aucune règle comptable ni la base de données n'est modifiée : seul l'affichage change.
+
+## Tableau de bord (étape B)
+
+- **CA et résultat en grand** pour la période choisie (ce mois, ce trimestre, cette année), avec la variation par rapport à la période précédente et la marge.
+- **Situation** en cinq cartes cliquables : trésorerie, créances clients, dettes fournisseurs, valeur du stock, TVA.
+- **Graphique** du CA mois par mois de l'année, période choisie en surbrillance.
+- **Volet Stock** : valeur, articles à zéro ou négatifs, plus fortes valeurs ; un clic ouvre les stocks.
+- **Factures clients en retard / fournisseurs échues** : les plus anciennes en premier, un clic ouvre la facture.
+- Les chiffres viennent des mêmes calculs que les rapports (CA = comptes 70, comme avant) ; l'écran ne fait que les afficher.
 
 ## Changer d'appareil
 

@@ -28,6 +28,7 @@ import mg.madagestion.data.BackupService
 import mg.madagestion.domain.accounting.MappingKey
 import mg.madagestion.ui.AppRestart
 import mg.madagestion.ui.AppViewModel
+import mg.madagestion.ui.UiPrefs
 import mg.madagestion.ui.components.AccountField
 import mg.madagestion.ui.components.AmountField
 import mg.madagestion.ui.components.ConfirmDialog
@@ -148,6 +149,19 @@ fun SettingsScreen(vm: AppViewModel) {
             color = Muted, fontSize = 12.sp
         )
         SecondaryButton("Saisir ou consulter la situation initiale", { vm.nav.push(Screen.SituationInitiale) }, Modifier.fillMaxWidth())
+
+        SectionTitle("Affichage")
+        Text(
+            "Taille de l'interface : ${(UiPrefs.effective(UiPrefs.baseDensity) * 100).toInt()} %" +
+                (if (UiPrefs.zoom == null) " (automatique)" else "") +
+                ". Raccourcis : Ctrl et + / Ctrl et − / Ctrl et 0.",
+            color = Muted, fontSize = 12.sp
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            SecondaryButton("Plus petit", { UiPrefs.smaller() })
+            SecondaryButton("Plus grand", { UiPrefs.bigger() })
+            SecondaryButton("Automatique", { UiPrefs.auto() })
+        }
 
         SectionTitle("Sauvegarde")
         Text(

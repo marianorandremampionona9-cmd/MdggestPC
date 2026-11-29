@@ -6,21 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.PointOfSale
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -34,11 +21,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,8 +55,6 @@ import mg.madagestion.ui.theme.Canvas
 import mg.madagestion.ui.theme.Navy
 import mg.madagestion.ui.theme.Teal
 
-private data class SideTab(val label: String, val icon: ImageVector, val root: Screen)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MadaGestionApp(vm: AppViewModel) {
@@ -84,13 +69,7 @@ fun MadaGestionApp(vm: AppViewModel) {
         }
     }
 
-    val tabs = listOf(
-        SideTab("Accueil", Icons.Default.Home, Screen.Home),
-        SideTab("Ventes", Icons.Default.PointOfSale, Screen.Factures(true)),
-        SideTab("Achats", Icons.Default.ShoppingCart, Screen.Factures(false)),
-        SideTab("Compta", Icons.Default.AccountBalance, Screen.Compta),
-        SideTab("Contrôles", Icons.Default.CheckCircle, Screen.Controles)
-    )
+    var menuExpanded by remember { mutableStateOf(true) }
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Teal, background = Canvas)) {
         Scaffold(
@@ -104,35 +83,18 @@ fun MadaGestionApp(vm: AppViewModel) {
                             Text(company?.name ?: "", fontSize = 11.sp, color = Color(0xFFD9E5EF))
                         }
                     },
-                    actions = {
-                        IconButton(onClick = { if (nav.current != Screen.Reglages) nav.push(Screen.Reglages) }) {
-                            Icon(Icons.Default.Settings, "Paramètres", tint = Color.White)
-                        }
-                    },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Navy)
                 )
             }
         ) { padding ->
             Row(Modifier.padding(padding).fillMaxSize()) {
-                // Sur ordinateur, le menu reste visible à gauche en permanence.
-                NavigationRail(containerColor = Color.White) {
-                    tabs.forEach { tab ->
-                        NavigationRailItem(
-                            selected = nav.stack.first() == tab.root,
-                            onClick = { nav.root(tab.root) },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label, fontSize = 11.sp) },
-                            colors = NavigationRailItemDefaults.colors(indicatorColor = Color(0xFFE7F3F2))
-                        )
-                    }
-                }
-                // Contenu centré et limité en largeur pour rester lisible sur grand écran.
-                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
-                    Box(Modifier.widthIn(max = 1000.dp).fillMaxSize()) {
-                        val screen = nav.current
-                        // La clé évite de mélanger les états de deux écrans.
-                        key(screen) { ScreenHost(vm, screen) }
-                    }
+                // Sur ordinateur, le menu reste visible à gauche en permanence (repliable en icônes).
+                SideMenu(nav, menuExpanded) { menuExpanded = !menuExpanded }
+                // Le contenu occupe toute la largeur disponible.
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    val screen = nav.current
+                    // La clé évite de mélanger les états de deux écrans.
+                    key(screen) { ScreenHost(vm, screen) }
                 }
             }
         }
