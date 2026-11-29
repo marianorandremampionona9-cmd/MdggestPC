@@ -20,4 +20,15 @@ object FileDialogs {
         val finalName = if (extension != null && !name.endsWith(".$extension", ignoreCase = true)) "$name.$extension" else name
         return File(dir, finalName)
     }
+
+    /** Demande un fichier existant à ouvrir. Renvoie null si l'utilisateur annule. */
+    fun open(title: String, extensions: List<String>): File? {
+        val dialog = FileDialog(null as Frame?, title, FileDialog.LOAD)
+        dialog.file = extensions.joinToString(";") { "*.$it" }
+        dialog.setFilenameFilter { _, name -> extensions.any { name.endsWith(".$it", ignoreCase = true) } }
+        dialog.isVisible = true
+        val name = dialog.file ?: return null
+        val dir = dialog.directory ?: return null
+        return File(dir, name)
+    }
 }

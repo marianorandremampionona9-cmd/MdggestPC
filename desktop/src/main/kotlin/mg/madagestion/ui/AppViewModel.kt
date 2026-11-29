@@ -1,6 +1,9 @@
 package mg.madagestion.ui
 
 import java.io.File
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import mg.madagestion.data.BackupService
 import java.math.BigDecimal
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
@@ -159,6 +162,38 @@ class AppViewModel(val db: AppDatabase) {
     /** Copie la base de données dans le fichier choisi par l'utilisateur. */
     suspend fun backupTo(file: File) {
         withContext(Dispatchers.IO) { db.backupTo(file) }
+    }
+
+    private val restoreScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * Remplace toutes les données par celles d'une sauvegarde.
+     * Une copie de sécurité des données actuelles est enregistrée avant (dossier Sauvegardes).
+     * [onResult] reçoit un message d'erreur (rien n'a changé), ou null si c'est réussi :
+     * l'application doit alors être relancée (voir AppRestart).
+     */
+    fun restore(source: File, onResult: (String?) -> Unit) {
+        restoreScope.launch {
+            val error = try {
+                restoreNow(source)
+            } catch (e: Exception) {
+                "Restauration impossible : ${e.message ?: e.javaClass.simpleName}"
+            }
+            withContext(Dispatchers.Main) { onResult(error) }
+        }
+    }
+
+    private suspend fun restoreNow(source: File): String? {
+        BackupService.check(source)?.let { return it }
+        val staged = BackupService.stage(source)
+        val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
+        val safetyDir = File(AppDatabase.dataDir(), "Sauvegardes").also { it.mkdirs() }
+        db.backupTo(File(safetyDir, "avant-restauration-$stamp.db"))
+        // Point de non-retour : l'interface cesse d'écouter la base, qui est fermée puis remplacée.
+        viewModelScope.cancel()
+        db.close()
+        BackupService.install(staged)
+        return null
     }
 
     /** Fermeture propre à la fermeture de la fenêtre. */

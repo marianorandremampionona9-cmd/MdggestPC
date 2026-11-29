@@ -3,8 +3,10 @@ package mg.madagestion.ui.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -22,10 +24,13 @@ import java.time.LocalDate
 import mg.madagestion.AppInfo
 import mg.madagestion.core.BusinessException
 import mg.madagestion.data.AppDatabase
+import mg.madagestion.data.BackupService
 import mg.madagestion.domain.accounting.MappingKey
+import mg.madagestion.ui.AppRestart
 import mg.madagestion.ui.AppViewModel
 import mg.madagestion.ui.components.AccountField
 import mg.madagestion.ui.components.AmountField
+import mg.madagestion.ui.components.ConfirmDialog
 import mg.madagestion.ui.components.FormPage
 import mg.madagestion.ui.components.PrimaryButton
 import mg.madagestion.ui.components.SecondaryButton
@@ -52,6 +57,9 @@ fun SettingsScreen(vm: AppViewModel) {
     var vat by remember { mutableStateOf("20") }
     var loaded by remember { mutableStateOf(false) }
     var showAudit by remember { mutableStateOf(false) }
+    var pendingRestore by remember { mutableStateOf<java.io.File?>(null) }
+    var restoring by remember { mutableStateOf(false) }
+    var restoreDone by remember { mutableStateOf(false) }
 
     LaunchedEffect(company?.id) {
         val c = company
@@ -60,6 +68,35 @@ fun SettingsScreen(vm: AppViewModel) {
             vat = c.defaultVatRate.stripTrailingZeros().toPlainString()
             loaded = true
         }
+    }
+
+    pendingRestore?.let { file ->
+        ConfirmDialog(
+            title = "Remplacer les données ?",
+            text = "Toutes les données actuelles seront remplacées par celles de « ${file.name} ». " +
+                "Une copie de sécurité des données actuelles est faite avant. Cette opération ne peut pas être annulée depuis l'application.",
+            confirmLabel = "Restaurer",
+            onConfirm = {
+                pendingRestore = null
+                restoring = true
+                vm.restore(file) { error ->
+                    restoring = false
+                    if (error == null) restoreDone = true else vm.messages.tryEmit(error)
+                }
+            },
+            onDismiss = { pendingRestore = null }
+        )
+    }
+    if (restoring) {
+        AlertDialog(onDismissRequest = {}, title = { Text("Restauration en cours…") }, text = { Text("Ne fermez pas le logiciel.") }, confirmButton = {})
+    }
+    if (restoreDone) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Restauration terminée") },
+            text = { Text("Les données ont été restaurées. Le logiciel doit redémarrer pour les charger.") },
+            confirmButton = { TextButton(onClick = { AppRestart.relaunchAndExit() }) { Text("Relancer MadaGestion") } }
+        )
     }
 
     FormPage("Paramètres", { vm.nav.pop() }) {
@@ -121,6 +158,20 @@ fun SettingsScreen(vm: AppViewModel) {
         PrimaryButton("Sauvegarder la base de données", {
             val file = FileDialogs.save("Sauvegarder la base de données", "madagestion-${LocalDate.now()}.db", "db")
             if (file != null) vm.act("Sauvegarde enregistrée.") { vm.backupTo(file) }
+        }, Modifier.fillMaxWidth())
+
+        SectionTitle("Restauration")
+        Text(
+            "Reprenez les données d'une sauvegarde faite sur cet ordinateur ou sur un téléphone Android (MadaGestion 0.4.0 ou plus récent). " +
+                "Les données actuelles sont remplacées ; une copie de sécurité est d'abord enregistrée dans ${AppDatabase.dataDir().resolve("Sauvegardes").absolutePath}.",
+            color = Muted, fontSize = 12.sp
+        )
+        SecondaryButton("Restaurer une sauvegarde…", {
+            val file = FileDialogs.open("Choisir une sauvegarde MadaGestion", listOf("db"))
+            if (file != null) {
+                val problem = BackupService.check(file)
+                if (problem != null) vm.messages.tryEmit(problem) else pendingRestore = file
+            }
         }, Modifier.fillMaxWidth())
 
         SectionTitle("Journal d'audit")
