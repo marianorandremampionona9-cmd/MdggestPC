@@ -45,6 +45,18 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import mg.madagestion.ui.dashboard.DashboardScreen
 import mg.madagestion.ui.navigation.Screen
+import mg.madagestion.ui.invoice.InvoiceDetailScreen
+import mg.madagestion.ui.invoice.InvoiceEditScreen
+import mg.madagestion.ui.invoice.InvoiceListScreen
+import mg.madagestion.ui.party.PartyOperationScreen
+import mg.madagestion.ui.party.ThirdPartiesScreen
+import mg.madagestion.ui.party.ThirdPartyDetailScreen
+import mg.madagestion.ui.party.ThirdPartyEditScreen
+import mg.madagestion.ui.payment.PaymentDetailScreen
+import mg.madagestion.ui.payment.PaymentNewScreen
+import mg.madagestion.ui.payment.PaymentsScreen
+import mg.madagestion.ui.stock.ProductEditScreen
+import mg.madagestion.ui.stock.StocksScreen
 import mg.madagestion.ui.settings.SettingsScreen
 import mg.madagestion.ui.theme.Canvas
 import mg.madagestion.ui.theme.Navy
@@ -128,19 +140,18 @@ private fun ScreenHost(vm: AppViewModel, screen: Screen) {
         Screen.Home -> DashboardScreen(vm)
         Screen.Reglages -> SettingsScreen(vm)
 
-        // Étape 2 : tiers, stocks, factures, règlements
-        is Screen.Factures -> ComingSoonScreen(vm, if (screen.sale) "Ventes" else "Achats", 2)
-        is Screen.FactureEdit -> ComingSoonScreen(vm, "Facture", 2)
-        is Screen.FactureDetail -> ComingSoonScreen(vm, "Facture", 2)
-        Screen.Reglements -> ComingSoonScreen(vm, "Règlements", 2)
-        is Screen.ReglementNew -> ComingSoonScreen(vm, "Règlement", 2)
-        is Screen.ReglementDetail -> ComingSoonScreen(vm, "Règlement", 2)
-        Screen.Stocks -> ComingSoonScreen(vm, "Stocks", 2)
-        is Screen.ArticleEdit -> ComingSoonScreen(vm, "Article", 2)
-        is Screen.Tiers -> ComingSoonScreen(vm, "Tiers", 2)
-        is Screen.TiersEdit -> ComingSoonScreen(vm, "Tiers", 2)
-        is Screen.TiersDetail -> ComingSoonScreen(vm, "Tiers", 2)
-        is Screen.TiersOperation -> ComingSoonScreen(vm, "Opération sur un tiers", 2)
+        is Screen.Factures -> InvoiceListScreen(vm, screen.sale)
+        is Screen.FactureEdit -> InvoiceEditScreen(vm, screen.id, screen.kind)
+        is Screen.FactureDetail -> InvoiceDetailScreen(vm, screen.id)
+        Screen.Reglements -> PaymentsScreen(vm)
+        is Screen.ReglementNew -> PaymentNewScreen(vm, screen.direction, screen.invoiceId, screen.thirdPartyId)
+        is Screen.ReglementDetail -> PaymentDetailScreen(vm, screen.id)
+        Screen.Stocks -> StocksScreen(vm)
+        is Screen.ArticleEdit -> ProductEditScreen(vm, screen.id)
+        is Screen.Tiers -> ThirdPartiesScreen(vm, screen.type)
+        is Screen.TiersEdit -> ThirdPartyEditScreen(vm, screen.id, screen.type)
+        is Screen.TiersDetail -> ThirdPartyDetailScreen(vm, screen.id)
+        is Screen.TiersOperation -> PartyOperationScreen(vm, screen.thirdPartyId, screen.kind)
 
         // Étape 3 : comptabilité
         Screen.Compta -> ComingSoonScreen(vm, "Comptabilité", 3)

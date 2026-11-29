@@ -1,4 +1,4 @@
-# MadaGestion pour Windows — Étape 1
+# MadaGestion pour Windows — Étape 2 (version 1.1.0)
 
 Version bureau (Windows) de MadaGestion, portée **étape par étape** depuis l'application Android.
 Le code métier (comptabilité, factures, stock, rapports) et la base de données (Room/SQLite) sont les **mêmes** que sur Android.
@@ -7,12 +7,12 @@ Le code métier (comptabilité, factures, stock, rapports) et la base de donnée
 
 | Étape | Contenu | État |
 | --- | --- | --- |
-| 1 | Socle : base de données, toute la logique métier, accueil (tableau de bord), paramètres, sauvegarde, **installateur** | **Cette livraison** |
-| 2 | Tiers (clients/fournisseurs), stocks, factures et avoirs, règlements | à venir |
+| 1 | Socle : base de données, toute la logique métier, accueil (tableau de bord), paramètres, sauvegarde, **installateur** | livrée |
+| 2 | Tiers (clients/fournisseurs), stocks, factures et avoirs, règlements | **Cette livraison** |
 | 3 | Comptabilité, plan comptable, écritures, situation initiale | à venir |
 | 4 | Rapports, export Excel/CSV, contrôles d'intégrité, finitions | à venir |
 
-Les modules des étapes 2 à 4 affichent pour l'instant « Ce module arrive à l'étape N ».
+Les modules des étapes 3 et 4 affichent pour l'instant « Ce module arrive à l'étape N ».
 
 ## Comment obtenir l'installateur
 
@@ -21,10 +21,10 @@ Les modules des étapes 2 à 4 affichent pour l'instant « Ce module arrive à l
    - le dossier `desktop`.
    Votre application Android n'est pas modifiée.
 2. Onglet **Actions** > « Installateur Windows MadaGestion » : la compilation démarre toute seule (ou bouton *Run workflow*). Comptez 10 à 15 minutes la première fois.
-3. Quand c'est vert, ouvrez l'exécution et téléchargez l'artefact **MadaGestion-Windows-1.0.0**. Il contient :
-   - `MadaGestion-Installateur-1.0.0.exe` : l'installateur (à utiliser en priorité) ;
-   - `MadaGestion-Installateur-1.0.0.msi` : même chose, format MSI (déploiement en entreprise) ;
-   - `MadaGestion-Portable-1.0.0.zip` : version sans installation, à décompresser puis lancer `MadaGestion.exe`.
+3. Quand c'est vert, ouvrez l'exécution et téléchargez l'artefact **MadaGestion-Windows-1.1.0**. Il contient :
+   - `MadaGestion-Installateur-1.1.0.exe` : l'installateur (à utiliser en priorité) ;
+   - `MadaGestion-Installateur-1.1.0.msi` : même chose, format MSI (déploiement en entreprise) ;
+   - `MadaGestion-Portable-1.1.0.zip` : version sans installation, à décompresser puis lancer `MadaGestion.exe`.
 4. Lancez l'installateur. Il est installé pour votre session (pas de droits administrateur), avec raccourci dans le menu Démarrer. Windows peut afficher « éditeur inconnu » : c'est normal tant que l'installateur n'est pas signé avec un certificat payant.
 
 ## Où sont vos données
