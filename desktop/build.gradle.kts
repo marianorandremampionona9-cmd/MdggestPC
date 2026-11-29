@@ -10,7 +10,7 @@ plugins {
 
 // Version du logiciel de bureau. Windows exige un premier chiffre >= 1 pour un installateur.
 // Garder la même valeur dans AppInfo.kt.
-val appVersion = "1.1.0"
+val appVersion = "1.2.0"
 
 group = "mg.madagestion"
 version = appVersion

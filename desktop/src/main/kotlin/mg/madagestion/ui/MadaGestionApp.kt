@@ -43,6 +43,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import mg.madagestion.ui.accounting.AccountingScreen
+import mg.madagestion.ui.accounting.EntryDetailScreen
+import mg.madagestion.ui.accounting.EntryEditScreen
+import mg.madagestion.ui.accounting.OpeningBalanceScreen
 import mg.madagestion.ui.dashboard.DashboardScreen
 import mg.madagestion.ui.navigation.Screen
 import mg.madagestion.ui.invoice.InvoiceDetailScreen
@@ -153,11 +157,10 @@ private fun ScreenHost(vm: AppViewModel, screen: Screen) {
         is Screen.TiersDetail -> ThirdPartyDetailScreen(vm, screen.id)
         is Screen.TiersOperation -> PartyOperationScreen(vm, screen.thirdPartyId, screen.kind)
 
-        // Étape 3 : comptabilité
-        Screen.Compta -> ComingSoonScreen(vm, "Comptabilité", 3)
-        Screen.SituationInitiale -> ComingSoonScreen(vm, "Situation initiale", 3)
-        is Screen.EcritureEdit -> ComingSoonScreen(vm, "Écriture", 3)
-        is Screen.EcritureDetail -> ComingSoonScreen(vm, "Écriture", 3)
+        Screen.Compta -> AccountingScreen(vm)
+        Screen.SituationInitiale -> OpeningBalanceScreen(vm)
+        is Screen.EcritureEdit -> EntryEditScreen(vm, screen.id)
+        is Screen.EcritureDetail -> EntryDetailScreen(vm, screen.id)
 
         // Étape 4 : rapports, contrôles
         Screen.Rapports -> ComingSoonScreen(vm, "Rapports", 4)
