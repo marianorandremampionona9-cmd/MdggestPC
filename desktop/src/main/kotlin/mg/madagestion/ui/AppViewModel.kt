@@ -76,6 +76,9 @@ class AppViewModel(val db: AppDatabase) {
     /** Messages (succès ou erreur) affichés dans la barre d'information. */
     val messages = MutableSharedFlow<String>(extraBufferCapacity = 16)
 
+    /** Affiche un message dans la barre d'information (affichage seulement). */
+    fun toast(text: String) { messages.tryEmit(text) }
+
     /** Pile de navigation. */
     val nav = Navigator()
 

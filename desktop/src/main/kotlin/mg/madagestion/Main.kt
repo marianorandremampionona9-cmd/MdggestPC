@@ -18,6 +18,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
@@ -90,6 +91,7 @@ fun main() {
                         in digitKeys -> {
                             if (current != null) { Menu.go(current.nav, Menu.items[digitKeys.indexOf(e.key)]); true } else false
                         }
+                        Key.N -> if (current != null) Menu.create(current.nav, e.isShiftPressed) else false
                         Key.Comma -> if (current != null) { Menu.go(current.nav, Menu.items.last()); true } else false
                         else -> false
                     }

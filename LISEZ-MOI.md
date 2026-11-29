@@ -57,6 +57,18 @@ Aucune règle comptable ni la base de données n'est modifiée : seul l'affichag
 - **Factures clients en retard / fournisseurs échues** : les plus anciennes en premier, un clic ouvre la facture.
 - Les chiffres viennent des mêmes calculs que les rapports (CA = comptes 70, comme avant) ; l'écran ne fait que les afficher.
 
+## Stock et tiers (étape C)
+- **Stocks** : tableau des articles (quantité, CUMP, valeur, prix, état) avec recherche, filtres (en stock, à zéro, services, inactifs) et tri par clic sur les en-têtes. Un clic sur une ligne ouvre un volet à droite avec le détail et les derniers mouvements. Onglet **Mouvements** également filtrable.
+- **Tiers** : tableau des clients / fournisseurs avec solde, montant en retard et état. Le volet de droite affiche le compte (facturé, frais, avoirs, réglé, solde), les factures à régler et les derniers mouvements, avec les boutons Encaisser/Payer, + Frais, + Ristourne.
+- Affichage seulement : aucune règle comptable ni la base ne changent.
+
+## Factures, règlements, écritures (étape D)
+- **Ventes, Achats, Règlements, Écritures** : tableaux triables (clic sur l'en-tête) avec recherche et filtres ; un clic sur une ligne ouvre le document.
+- **Ctrl+N** : crée un nouvel élément selon l'écran (facture, achat, encaissement, article, tiers, écriture). **Ctrl+Maj+N** : décaissement sur l'écran Règlements.
+- **Formulaire de facture** : client, dates et référence sur une seule ligne ; formulaires plus larges.
+- **Imprimer / PDF** : sur une facture ou un avoir, et sur les listes. Le document s'ouvre dans votre navigateur ; faites Ctrl+P puis « Enregistrer au format PDF » ou imprimez.
+- Affichage seulement : aucune règle comptable ni la base ne changent.
+
 ## Changer d'appareil
 
 1. Sur l'ancien appareil (PC ou Android) : Paramètres > Sauvegarder la base de données.
