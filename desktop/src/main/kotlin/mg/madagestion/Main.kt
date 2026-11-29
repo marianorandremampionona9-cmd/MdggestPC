@@ -18,7 +18,6 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
-import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
@@ -44,8 +43,6 @@ import mg.madagestion.ui.format.FileDialogs
 private val digitKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six, Key.Seven, Key.Eight, Key.Nine)
 
 fun main() {
-    mg.madagestion.data.StartupLog.installHandler()
-    mg.madagestion.data.StartupLog.write("Démarrage ${AppInfo.VERSION}")
     // Pas encore de base = premier lancement : on propose de reprendre une sauvegarde avant de créer quoi que ce soit.
     val firstRun = !AppDatabase.defaultFile().exists()
 
@@ -58,8 +55,8 @@ fun main() {
         fun start() {
             welcome = false
             runCatching { AppViewModel(AppDatabase.open()) }
-                .onSuccess { vm = it; mg.madagestion.data.StartupLog.write("Base ouverte") }
-                .onFailure { startError = it; mg.madagestion.data.StartupLog.write("Ouverture de la base impossible", it) }
+                .onSuccess { vm = it }
+                .onFailure { startError = it }
         }
 
         LaunchedEffect(Unit) { if (!firstRun) start() }
@@ -93,7 +90,6 @@ fun main() {
                         in digitKeys -> {
                             if (current != null) { Menu.go(current.nav, Menu.items[digitKeys.indexOf(e.key)]); true } else false
                         }
-                        Key.N -> if (current != null) Menu.create(current.nav, e.isShiftPressed) else false
                         Key.Comma -> if (current != null) { Menu.go(current.nav, Menu.items.last()); true } else false
                         else -> false
                     }
